@@ -1,74 +1,60 @@
-# 📑 AI Research Assistant (Tabular RAG System)
+# AI Research Assistant (Tabular RAG System)
 
-An end-to-end, production-ready Retrieval-Augmented Generation (RAG) pipeline designed for semantic, context-aware Search and Q&A over 7,700+ ArXiv AI research papers. 
+A tabular Retrieval-Augmented Generation (RAG) research assistant for semantic search and question answering over 7,700+ arXiv AI research papers.
 
-Built using **LangChain**, **ChromaDB**, and **Llama-3.1-8B** (via Groq LPU Cloud API), this system processes academic metadata, performs dense vector retrieval, and enforces strict hallucination guardrails. It features a custom Python-driven metadata extraction layer to ensure 100% verified citation links, delivered through an interactive **Gradio** web interface.
+Built with **LangChain**, **ChromaDB**, and **Llama-3 via Groq**, the system processes structured academic metadata, retrieves relevant paper abstracts, and generates answers with citations through a **Gradio** web interface.
 
----
+## Features
 
-## 🚀 Features
-* **Tabular Document Ingestion:** Custom parsing of structured CSV metadata (Authors, Titles, Publication Dates, Abstracts, and source URLs).
-* **Metadata-Enriched Search:** Leverages LangChain's `Document` objects to pair textual abstracts with explicit source metadata for precise lineage tracking.
-* **Semantic Chunking & Indexing:** Splitting verbose abstracts into contextual chunks using `RecursiveCharacterTextSplitter`.
-* **High-Performance Vector Cache:** Persistent vector storage powered by **ChromaDB** for ultra-fast vector similarity matching.
-* **Source-Grounded Generation:** Restricts **Llama-3-8b** responses strictly to the retrieved context, dynamically instructing the model to synthesize answers while citing the original Paper Title, Authors, and direct web URLs.
-* **Interactive Dashboard:** Built with **Gradio** for seamless dataset ingestion, real-time query semantic retrieval, and low-latency response generation.
+- **Tabular document ingestion:** Parses structured CSV metadata, including authors, titles, publication dates, abstracts, and source URLs.
+- **Metadata-enriched search:** Pairs abstract text with source metadata using LangChain `Document` objects.
+- **Semantic chunking and indexing:** Splits abstracts into contextual chunks with `RecursiveCharacterTextSplitter`.
+- **Vector storage:** Stores embeddings in ChromaDB for similarity search.
+- **Source-grounded generation:** Instructs the model to answer from retrieved context and cite the paper title, authors, and source URL.
+- **Interactive dashboard:** Provides dataset ingestion and querying through Gradio.
 
----
+## Tech Stack
 
-## 🛠️ Tech Stack & Architecture
+- **Framework:** LangChain
+- **Vector store:** ChromaDB
+- **Embeddings:** HuggingFace `all-MiniLM-L6-v2` (Sentence Transformers)
+- **LLM:** Llama-3 via the Groq API
+- **Data processing:** Pandas
+- **User interface:** Gradio
 
-* **Framework:** LangChain (Prompt Templates, Document Processing, Vector Retrievers)
-* **Vector Store:** ChromaDB (Persistent local vector storage)
-* **Embeddings Model:** HuggingFace `all-MiniLM-L6-v2` (Sentence Transformers)
-* **LLM Core:** Llama-3-8b (Deployed via Groq Cloud API for microsecond inference)
-* **Data Processing:** Pandas (For robust structured CSV reading)
-* **User Interface:** Gradio Web UI
+## Interface Preview
 
----
+<img width="600" height="400" alt="AI Research Assistant interface" src="https://github.com/user-attachments/assets/7e6c2809-4cee-4415-9481-f6e35f6410e3" />
 
-## 📸 Interface Preview
+## Installation & Setup
 
-=======
-<img width="600" height="400" alt="Screenshot 2026-05-18 034929" src="https://github.com/user-attachments/assets/7e6c2809-4cee-4415-9481-f6e35f6410e3" />
+1. **Clone the repository:**
 
-
-
-
----
-
-## 📦 Installation & Setup
-
-1. **Clone the Repository:**
    ```bash
-<<<<<<< HEAD
-   git clone https://github.com/your-username/AI-Research-Assistant.git
-=======
    git clone https://github.com/Intsaar/AI-Research-Assistant-RAG.git
->>>>>>> e9094bee3747290ba396760de67808900912040c
-   cd AI-Research-Assistant
+   cd AI-Research-Assistant-RAG
    ```
 
-2. **Install Dependencies:**
+2. **Install dependencies:**
+
    ```bash
    pip install langchain langchain-community langchain-groq chromadb sentence-transformers gradio python-dotenv pandas
    ```
 
-3. **Secure Environment Setup:**
-   Create a `.env` file in the project root directory and add your secret API key:
+3. **Configure the environment:**
+
+   Create a `.env` file in the project root and add your Groq API key:
+
    ```text
-   GROQ_API_KEY=gsk_your_actual_groq_api_key_here
+   GROQ_API_KEY=your_groq_api_key_here
    ```
 
-4. **Launch the Web Dashboard:**
+4. **Launch the dashboard:**
+
    ```bash
    python app.py
    ```
 
----
+## Future Roadmap
 
-## 🎯 RAG Evaluation Architecture (Future Roadmap)
-To systematically measure the correctness of the Tabular RAG application, the next milestone involves integrating the **Ragas Evaluation Framework** to score the pipeline across the **RAG Triad**:
-* **Context Relevance:** Quantifies how well ChromaDB filters and retrieves papers specific to the query.
-* **Faithfulness (Groundedness):** Measures if Llama-3's response relies *only* on the retrieved abstracts, preventing hallucinations.
-* **Answer Relevance:** Validates that the generated research breakdown addresses the researcher's query completely.
+A planned evaluation milestone is to assess the RAG pipeline for context relevance, faithfulness to retrieved sources, and answer relevance.
